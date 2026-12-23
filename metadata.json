@@ -1,0 +1,6 @@
+{
+  "name": "Welland",
+  "description": "Contemporary Indian furniture, architectural doors, bespoke storage, and interactive 3D showroom powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

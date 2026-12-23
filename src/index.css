@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --stage: #150B04;
+  --walnut: #311508;
+  --oak: #774424;
+  --copper: #C06B35;
+  --apricot: #E8B48A;
+  --ink: #1A1A1A;
+  --muted: #5C5550;
+  --line: #E8E4DF;
+  --surface-neutral: #F7F5F2;
+  --ease-arch: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-tour: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Geist', system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background-color: #ffffff;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: 'Geist', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+}
+
+.font-display {
+  font-family: 'Montserrat', system-ui, sans-serif;
+}
+
+.font-showroom {
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+.font-ui {
+  font-family: 'Geist', system-ui, sans-serif;
+}
+
+/* Signature slight perspective skew for opening showroom headline */
+.hero-headline-skew {
+  transform: perspective(1400px) rotateY(12deg) rotateZ(-2deg);
+  transform-origin: 0% 100%;
+}
+
+/* Frosted espresso glass reserved exclusively for the 3D tour & showroom overlays */
+.glass-espresso {
+  background: linear-gradient(160deg, rgba(60, 32, 16, 0.62), rgba(22, 11, 5, 0.72));
+  border: 1px solid rgba(232, 180, 138, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.38);
+}
+
+/* Hide scrollbars cleanly on horizontal swipe rails */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Architectural drawer transition helper */
+.ease-arch {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tabular figures for prices, stock, and order metrics */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes wellandFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: wellandFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hero-headline-skew {
+    transform: none;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

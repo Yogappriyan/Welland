@@ -1,0 +1,226 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Public furniture category and subcategory definitions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9-]+$" },
+        "slug": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "shortLabel": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 300 },
+        "order": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "published": { "type": "boolean" },
+        "subcategories": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "name", "order", "published"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Public published furniture catalogue record (prices stored in integer paise).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "slug": { "type": "string", "maxLength": 100, "pattern": "^[a-z0-9-]+$" },
+        "sku": { "type": "string", "maxLength": 40 },
+        "name": { "type": "string", "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 180 },
+        "categorySlug": { "type": "string", "maxLength": 64 },
+        "subcategory": { "type": "string", "maxLength": 64 },
+        "pricePaise": { "type": "number" },
+        "compareAtPaise": { "type": "number" },
+        "primaryMaterial": { "type": "string", "maxLength": 80 },
+        "primaryFinish": { "type": "string", "maxLength": 80 },
+        "leadTimeDays": { "type": "number" },
+        "stock": { "type": "number" },
+        "published": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "isSample": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "sku", "name", "categorySlug", "pricePaise", "published"]
+    },
+    "HeroSlide": {
+      "title": "HeroSlide",
+      "description": "Homepage hero showroom slide configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 40, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "order": { "type": "number" },
+        "eyebrow": { "type": "string", "maxLength": 40 },
+        "headline": { "type": "string", "maxLength": 80 },
+        "caption": { "type": "string", "maxLength": 200 },
+        "ctaLabel": { "type": "string", "maxLength": 40 },
+        "ctaHref": { "type": "string", "maxLength": 120 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "productSlug": { "type": "string", "maxLength": 100 },
+        "published": { "type": "boolean" }
+      },
+      "required": ["id", "order", "headline", "ctaLabel", "ctaHref", "published"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile stored privately per authenticated UID. No privilege or role fields allowed.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName"]
+    },
+    "OrderRequest": {
+      "title": "OrderRequest",
+      "description": "Starter Tier order request submitted by an authenticated customer. Treated as untrusted until staff confirm.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "customerPhone": { "type": "string", "maxLength": 20 },
+        "status": {
+          "type": "string",
+          "enum": ["pending_review", "confirmed", "in_production", "ready", "dispatched", "delivered", "installed", "cancelled"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["cod_pending", "awaiting_acceptance", "paid_verified", "refunded", "cancelled"]
+        },
+        "pinCode": { "type": "string", "pattern": "^[1-9][0-9]{5}$", "maxLength": 6 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "ownerUid", "status", "paymentStatus", "pinCode", "createdAt"]
+    },
+    "CustomQuote": {
+      "title": "CustomQuote",
+      "description": "Made-to-measure quotation request with dimensions, material, hinge/swing options and staff response.",
+      "type": "object",
+      "properties": {
+        "quoteId": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "itemType": { "type": "string", "maxLength": 60 },
+        "dimensionsSummary": { "type": "string", "maxLength": 180 },
+        "material": { "type": "string", "maxLength": 80 },
+        "finish": { "type": "string", "maxLength": 80 },
+        "budgetRange": { "type": "string", "maxLength": 60 },
+        "pinCode": { "type": "string", "pattern": "^[1-9][0-9]{5}$", "maxLength": 6 },
+        "contact": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["requested", "quoted", "accepted", "declined", "closed"] },
+        "quotedPricePaise": { "type": "number" },
+        "staffReply": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["quoteId", "ownerUid", "itemType", "pinCode", "status", "createdAt"]
+    },
+    "MeasurementRequest": {
+      "title": "MeasurementRequest",
+      "description": "Requested site measurement appointment (marked requested until staff confirm).",
+      "type": "object",
+      "properties": {
+        "measurementId": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "pinCode": { "type": "string", "pattern": "^[1-9][0-9]{5}$", "maxLength": 6 },
+        "addressSummary": { "type": "string", "maxLength": 300 },
+        "preferredDate": { "type": "string", "maxLength": 20 },
+        "preferredSlot": { "type": "string", "maxLength": 40 },
+        "scope": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["requested", "confirmed", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["measurementId", "ownerUid", "pinCode", "preferredDate", "status", "createdAt"]
+    },
+    "RestockRequest": {
+      "title": "RestockRequest",
+      "description": "Customer notification request for an out-of-stock SKU.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 100, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 80 },
+        "sku": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["open", "notified", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "productId", "sku", "status", "createdAt"]
+    },
+    "PublicStoreSettings": {
+      "title": "PublicStoreSettings",
+      "description": "Publicly readable store policies, currency, fees, and serviceable PIN prefixes.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 60 },
+        "currency": { "type": "string", "maxLength": 3 },
+        "deliveryFeePaise": { "type": "number" },
+        "freeDeliveryThresholdPaise": { "type": "number" },
+        "assemblyFeePaise": { "type": "number" },
+        "gstPercent": { "type": "number" },
+        "taxIncludedInPrices": { "type": "boolean" },
+        "supportEmail": { "type": "string", "maxLength": 120 },
+        "supportPhone": { "type": "string", "maxLength": 30 },
+        "showroomCity": { "type": "string", "maxLength": 80 }
+      },
+      "required": ["brandName", "currency"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Protected RBAC staff assignment managed only by owner UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["owner", "catalogue_editor", "fulfillment_staff"] },
+        "active": { "type": "boolean" }
+      },
+      "required": ["uid", "role", "active"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer review tied to a delivered order item with controlled publishing.",
+      "type": "object",
+      "properties": {
+        "reviewId": { "type": "string", "maxLength": 80 },
+        "productId": { "type": "string", "maxLength": 80 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "orderId": { "type": "string", "maxLength": 80 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 800 },
+        "published": { "type": "boolean" },
+        "verifiedPurchase": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reviewId", "productId", "ownerUid", "rating", "published", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": { "schema": "Category", "description": "Public furniture categories" },
+    "/products/{productId}": { "schema": "Product", "description": "Published furniture products" },
+    "/slides/{slideId}": { "schema": "HeroSlide", "description": "Homepage showroom slides" },
+    "/rooms/{roomId}": { "schema": "Category", "description": "Curated room scenes and hotspots" },
+    "/storeSettings/{settingId}": { "schema": "PublicStoreSettings", "description": "Public store configuration (settingId = public)" },
+    "/users/{uid}": { "schema": "UserProfile", "description": "Private owner-only customer profile" },
+    "/users/{uid}/addresses/{addressId}": { "schema": "UserProfile", "description": "Owner-only saved delivery addresses" },
+    "/users/{uid}/cart/{itemKey}": { "schema": "UserProfile", "description": "Owner-only synced cart items" },
+    "/users/{uid}/wishlist/{productId}": { "schema": "UserProfile", "description": "Owner-only wishlist items" },
+    "/users/{uid}/recentlyViewed/{productId}": { "schema": "UserProfile", "description": "Owner-only recently viewed pieces" },
+    "/orderRequests/{requestId}": { "schema": "OrderRequest", "description": "Starter Tier customer order requests" },
+    "/quotes/{quoteId}": { "schema": "CustomQuote", "description": "Made-to-measure quotation requests" },
+    "/measurementRequests/{measurementId}": { "schema": "MeasurementRequest", "description": "Site measurement appointments" },
+    "/restockRequests/{requestId}": { "schema": "RestockRequest", "description": "Sold-out SKU restock requests" },
+    "/reviews/{reviewId}": { "schema": "Review", "description": "Moderated verified customer reviews" },
+    "/staff/{uid}": { "schema": "StaffMember", "description": "Protected RBAC role records" },
+    "/inventory/{sku}": { "schema": "Product", "description": "Protected SKU stock ledger" },
+    "/auditEvents/{eventId}": { "schema": "StaffMember", "description": "Staff-only immutable audit log" }
+  }
+}

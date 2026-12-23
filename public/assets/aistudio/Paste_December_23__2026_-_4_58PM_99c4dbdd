@@ -1,0 +1,205 @@
+Build WELLAND, a full-stack furniture store for the Indian market, as a working web app in Google AI Studio Build mode. Implement the project directly in this workspace. Install dependencies, create the files, connect Firebase, run the app, test the main journeys and fix errors. Keep going beyond the homepage. I want to browse a showroom, configure furniture, sign in with Google, place an order and manage it from a protected shop dashboard.
+
+Use the built-in Firebase integration now. Add Cloud Firestore as the persistent database and Firebase Authentication with Google sign-in. Trigger the native Enable Firebase flow if required. Use the project and database assigned to this app. While waiting for approval, continue building the UI, product assets, rules and tests. Keep the implementation compatible with the Starter Tier as described below. Do not publish the app, enable billing or take real payments during the build.
+
+01  •  CREATIVE DIRECTION
+
+Brand spelling is Welland. Use WELLAND for the wordmark. Draw a small original W monogram from two open door leaves in SVG. Use the same mark for the favicon. Page title “Welland | Furniture & Doors”. Write in natural English. Format money in Indian rupees using en-IN and store amounts as integer paise. Keep business details, currency, delivery zones and store policies configurable.
+
+The first frame should feel like standing just inside a furniture showroom at golden hour. A tall, fluted teak door stands slightly ajar on the right. Light falls across the stone threshold. Through the opening, a low linen sofa and walnut console give the space depth. Leave quiet space on the left for the headline. Show a recognizable product immediately, even while 3D loads. No splash screen, generic dashboard hero, fake awards, floating statistics or wall of badges.
+
+Use espresso #150B04, smoked walnut #311508, oak #774424, copper #C06B35, apricot #E8B48A and white for the showroom. Transition to a white catalogue with ink #1A1A1A, thin warm-grey dividers and generous margins. Use dark text on apricot buttons. Reserve translucent glass for the tour. Use Montserrat 800 for the wordmark and cinematic headings, Outfit 400–600 for showroom copy and Geist 400–700 for catalogue UI. Load only needed weights with swap and fallbacks. Use simple line icons, tactile finish swatches and consistent furniture photography.
+
+Use React, TypeScript, Vite, Tailwind CSS, React Router, Three.js with React Three Fiber and Drei, and the modular Firebase Web SDK. Use AI Studio's Node.js server for trusted operations when supported. Keep one source of product data for slides, category pages, search, room hotspots, the cart and orders. Separate rendering, commerce logic and Firebase access. Use compatible dependencies and commit a lockfile. No paid 3D viewer or external editing software should be required to run the preview.
+
+02  •  HEADER AND HOME PAGE ORDER
+
+Use a fixed header, about 80px desktop and 64px mobile. Start transparent over the dark hero and switch to white with dark text over the catalogue. Place the logo at left, then Shop, Rooms, Doors, Custom Furniture and 3D Showroom. At right show search, Sign in or avatar, wishlist and cart with live counts. Shop opens an illustrated category menu. Keep the mobile header compact with menu, logo, search and cart. Include account and saved items in the drawer.
+
+Use a two-line menu icon that morphs into an X. Fade in a black 50% backdrop with slight blur. Slide the white menu up full-screen on mobile and in from the right on desktop. Use 500ms cubic-bezier(0.16,1,0.3,1) and stagger links by 60ms. Close on Escape, backdrop or navigation. Trap focus, restore focus and unlock scrolling on close. Preserve ordinary vertical scrolling everywhere else.
+
+Build the homepage in this exact order.
+
+A. Full-width sliding showroom hero
+B. Shop by Category, immediately below the hero
+C. Best Sellers product slider
+D. Shop the Room, a shoppable curved image gallery
+E. New Arrivals and a separate Made to Measure feature
+F. Recently Viewed when available, then delivery and installation help, FAQ and footer
+
+A. SLIDING SHOWROOM HERO
+
+Use a full-bleed hero about 85svh on desktop and 70svh on mobile. Let the next section heading peek into view where space allows. Use a quiet vignette behind white text, a small numbered progress indicator, thin progress bars, arrow buttons, play/pause and touch swiping. Keep the main product clear of the heading and buttons. Use a subtle perspective(1400px) rotateY(12deg) rotateZ(-2deg) on the opening headline only. Scale from 42px to 84px with tight line height.
+
+Create these five art-directed slides. Each has one direct shopping action and a secondary “Walk through in 3D” action.
+
+01  “Make an entrance.” A carved teak door swings inward on its actual hinges, revealing a softly lit living room. “Shop doors” opens /category/doors.
+02  “Room to unwind.” A camera glide reveals a linen sofa, nesting tables and media console. “Explore living” opens /room/living.
+03  “A quieter bedroom.” A walnut storage bed sits in soft morning light. Lift the mattress platform to reveal the storage compartment. “Shop beds” opens /category/beds.
+04  “Everything in its place.” Slide one wardrobe panel along its rail to reveal shelves, hanging space and drawers. “Shop cupboards” opens /category/wardrobes.
+05  “Gather around.” Move around a six-seat dining table with woven chairs and warm pendant lighting. “Shop dining” opens /category/dining.
+
+Advance every 6 seconds with a 750ms crossfade and gentle camera movement. Pause for hover, focus, dragging, open menus, hidden tabs and an active tour. After manual navigation, wait for Play before restarting. Respect reduced motion. Use keyboard controls and swipe thresholds that preserve vertical page scrolling. Slide text and destinations must follow the active image. Render real links. No empty anchors.
+
+B. SHOP BY CATEGORY
+
+Use attractive cutout or studio images on pale neutral backgrounds, visible labels and real category links. Lead with Doors, Beds and Wardrobes & Cupboards. Use six columns on wide screens and three on small screens. Show the first six on mobile with “View all categories” to expand. Provide a complete /categories page. Use the following catalogue and subcategories.
+
+01 Doors — main entrance, teak, carved, flush, panel, double, sliding, interior and bathroom
+02 Beds — single, double, queen, king, hydraulic storage, drawer storage, bunk and sofa beds
+03 Wardrobes & Cupboards — hinged, sliding, mirrored, modular, steel and wooden
+04 Sofas & Recliners — two and three seaters, L-shaped, sectionals, recliners and ottomans
+05 Dining — 2/4/6/8 seat sets, tables, chairs, benches and crockery units
+06 Tables — coffee, centre, side, console, nesting and folding
+07 Chairs & Seating — lounge, accent, rocking, stools, benches and swings
+08 TV & Media Units — floor consoles, wall panels and entertainment centres
+09 Storage — shoe racks, sideboards, chests, cabinets, trunks and bookshelves
+10 Bedroom Essentials — mattresses, bedside tables, dressers, mirrors and headboards
+11 Office & Study — desks, ergonomic chairs, workstations and filing cabinets
+12 Kitchen — modular units, pantry cupboards, trolleys, islands and wall cabinets
+13 Pooja Units — floor-standing mandirs, wall-mounted units and enclosed cabinets
+14 Kids’ Furniture — study sets, cots, toy storage and compact beds
+15 Outdoor & Balcony — patio sets, garden benches, swings and weather-resistant seating
+16 Shelves & Decor — floating shelves, room dividers, display units and wall mirrors
+17 Commercial — reception desks, conference tables, cafe seating and retail displays
+18 Custom Furniture — made-to-size doors, fitted wardrobes, kitchens and room packages
+
+Support multiple room and style tags per item without duplicating inventory. Use stable IDs, unique slugs and consistent links. Remove empty subcategory filters until items exist. Keep custom work available by quotation.
+
+C–F. PRODUCT SLIDERS AND SHOP THE ROOM
+
+Create independent swipeable, scroll-snap rails for Best Sellers, New Arrivals and Recently Viewed. Each has previous/next, View all and visible next-card edges on narrow screens. Give every item a clear image, title, finish, dimensions, actual price, optional valid markdown, wishlist, quick view and a relevant action. For an item with required choices use “Choose options”. Only quick-add an unambiguous in-stock SKU. Use real sales data for rankings after launch, with “Featured pieces” as the fallback.
+
+For Shop the Room, set a centred heading “Find your room.” above a continuously moving strip of furnished interiors. Include entryway, living, bedroom, dining, study and balcony compositions. On selection, open the room scene with accessible numbered product hotspots, a matching product list, configurable variants and “Add selected to cart”. The room total must reflect only selected available items. No decorative dots that do nothing.
+
+Recreate the architectural gallery's curved white masks with non-interactive SVGs. Use viewBox="0 0 1440 100", preserveAspectRatio="none", white fill and heights 100px desktop / 80px mobile.
+Top path M0 0H1440V50C1440 50 1200 100 720 100C240 100 0 50 0 50V0Z
+Bottom path M0 100H1440V50C1440 50 1200 0 720 0C240 0 0 50 0 50V100Z
+
+Use 320×512px images on desktop and 240×320px on mobile with 16px corners. Duplicate one complete group, including its closing gap. Measure that group for seamless wrapping after resize and image load. Animate translate3d in requestAnimationFrame at 48px/second left. Capture the pointer during horizontal drag, calculate velocity from distance and elapsed time, then apply inertia with decay 0.95 per 16.67ms. Resume motion as velocity settles. Suppress accidental clicks after dragging. Hide clones from keyboard navigation and screen readers. Provide pause, keyboard navigation and a static reduced-motion layout.
+
+Finish with “Made to fit your space.” and working links to Request a quote and Book a measurement. Provide store-configured contact details, delivery, assembly, returns, care, privacy and terms. Omit unconfigured contact channels. Do not invent a phone number, address, discounts, reviews or policy promises.
+
+03  •  REVERSIBLE 3D SHOWROOM
+
+Make the opening door a real interactive 3D object. The first hero slide and /showroom should use the same scene and materials. Let shoppers enter the full-screen walkthrough from any slide or the header. Keep it optional so the catalogue is one swipe away. Add “Skip to categories”, “Exit tour”, chapter controls and a progress rail. Return to the original page position on exit. Never trap the shopper inside a long scroll section.
+
+Build a continuous furnished space with a timber entry, linen seating, a dining area and a bedroom with a wardrobe. Use believable metre-scale proportions, bevelled edges, recessed panels, brass handles, fabric weave, wood grain aligned with joinery, warm grazing light, contact shadows and subtle reflections. No rotating grey cubes, stretched photos or unrelated stock footage. Create original, detailed procedural geometry for missing models. Prefer optimized locally bundled GLB and WebP assets when available. Generate matching still renders from the scene if photographs are unavailable. Every external asset must be permitted to use, reachable and have a local fallback. No dependency on files from another prompt.
+
+Use a sticky 100svh stage inside a dedicated tour track up to 900svh desktop and 450svh mobile. Base progress on the track's own bounds. Use a single timeline for camera position, look target, hinged objects, sliding panels, signs, card visibility and blur. Drive it in both scroll directions. No competing autoplay while touring.
+
+target = clamp((scrollY - trackTop) / max(1, trackHeight - viewportHeight), 0, 1)
+dt = min(deltaSeconds, 0.05)
+p += (target - p) * (1 - exp(-7 * dt))
+T = p * 9.8
+Map T to camera time by piecewise linear interpolation of these pairs.
+[[0,0],[4.3,3.62],[6.0,3.95],[7.0,4.3],[7.6,4.45],[8.6,5.96],[9.8,6.12]]
+
+Animate the camera along a smooth spline. Ease orientation with quaternions. Use natural eye height, avoid passing through walls and keep the floor level until the final overhead lift. Drive hinged and sliding parts by absolute timeline values so scrolling back restores the original pose.
+
+T 0–1.65    The WELLAND sign hangs above the entry. The teak door opens to about 95 degrees. The camera glides through the doorway. Show “Step inside.” in the lower left.
+T 1.65–3.4  Pass the living and dining sets. A suspended “Living / Dining” sign grows in perspective and softens as it passes overhead. Anchor signs in world space. Fade them before they clip the camera.
+T 3.4–4.3   Turn left into the bedroom. “Rest easy.” appears on the timber wall. The bed and cupboard remain unobstructed.
+T 4.3–6.0   Hold on the wardrobe as a panel slides open. Show a compact frosted espresso card with product photo, exact name, finish, width, live price, “View details” and “See inside”. Expand on focus or tap as well as hover. Allow inspection while paused, then restore the timeline pose when scrolling resumes.
+T 6.0–7.6   Introduce three shoppable cards at 6.15, 6.35 and 6.75 for the bed, wardrobe and bedside table. Use 1200px perspective, -16deg yaw and scales 0.78, 0.89 and 1. Lift the focused card 18px. On phones replace the overlapping fan with a single swipeable card. Use real catalogue references.
+T 7.6–8.6   Lift the camera to an overhead dollhouse view. Fade out the ceiling and near walls to reveal the floor plan. Make rooms selectable.
+T 8.6–9.8   Crossfade between “Shop this room” and “Design your own”. The first opens the featured room bundle, the second opens a prefilled custom quote form. Provide arrows and two active-state bars. Reset manual slide selection on reverse scroll out of this chapter.
+
+For the tour use a 1600×900 reference frame. Project 3D anchors to screen coordinates and clamp panels within safe areas. Use a 14px glass blur, fine apricot border and 16px radius. Hide inactive panels from pointer and keyboard interaction. Keep the canvas behind semantic HTML buttons. On mobile use a 390×844 reference and reframe the camera rather than cropping out the product.
+
+Render a lightweight poster first. Lazy-load the 3D bundle and textures, reuse one canvas, cap pixel ratio, pause offscreen rendering and dispose of GPU resources on exit. Avoid decoding a whole film into memory. On WebGL failure, low-power devices or reduced motion, offer a short sequence of still room views with identical shopping links. Keep the store usable if any model or image fails.
+
+04  •  FIND, COMPARE AND CONFIGURE
+
+Implement /shop, /categories, /category/:slug, /room/:slug, /product/:slug, /search, /compare, /wishlist, /cart, /checkout, /login, /account, /orders/:id, /custom, /measurements, /showroom and /admin with nested management pages. Support deep links, refresh, back/forward, route titles, breadcrumbs, a useful 404 page and return to the correct product grid position.
+
+Search by product, SKU, category, material and common synonyms such as almirah, bureau, cupboard and wardrobe. Show keyboard-accessible suggestions and recent searches. Filter by price, available sizes, room, width/depth/height, material, finish, colour, storage, seating, availability and lead time. Show only relevant filters. Provide sorting, result count, removable chips, Clear all and a useful empty state. Put filters in a desktop sidebar and a mobile bottom sheet with an Apply button. Preserve query state in the URL. Use four products per desktop row, three on tablets and two on phones.
+
+Product pages need a zoomable gallery with thumbnails, multiple relevant angles, finish close-up, dimension diagram, room view and optional “View in 3D”. Display material, dimensions with cm/in toggle, care, delivery, assembly, warranty and return eligibility when configured. Show stock and price for the selected variant. Update the image, SKU, price, lead time and availability when selections change. Include Compare up to three items, wishlist, Add to cart, Buy now, Related pieces and a sticky mobile action bar. For sold-out options offer a saved restock request. Support verified reviews tied to delivered items. Never manufacture ratings.
+
+Make furniture-specific configuration genuinely useful.
+- Doors • Enter opening width, height and thickness. Choose single/double, wood, finish, frame, hardware, inward/outward swing and left/right hinge. Show a labelled top-down swing diagram from a stated viewing side. Animate the leaf with the chosen hinge. Route nonstandard dimensions to a quote.
+- Beds • Select mattress size, headboard, finish and storage mechanism. Show outer footprint separately from mattress size, whether the mattress is included and a working lift/drawer preview.
+- Wardrobes • Choose width, height, depth, panels, hinged/sliding, mirror, drawers and internal layout. Show open and closed views. Display required opening clearance.
+- Sofas and dining • Select seat count, upholstery or timber, chaise side or table shape. Update dimensions and the image when alternatives exist.
+- “Will it fit?” • Let shoppers enter room width and length, available height and desired clearance. Draw a scaled top-down SVG footprint with a 90-degree rotation toggle. Account for drawers and swinging doors. Explain the limiting measurement in plain language. Label this a planning estimate. Do not guarantee access through stairs, lifts or doorways.
+- “Made to measure” • Collect item type, dimensions and units, material, finish, budget range, notes, PIN code, preferred contact and optional private reference photos when secure uploads are enabled. Save the request, issue a reference number and let the shopper track the reply. Allow a preferred measurement date and time. Mark it requested until staff confirm it. Allow staff to send a priced, expiring quotation for approval.
+
+05  •  GOOGLE LOGIN AND CUSTOMER ACCOUNT
+
+Build a dedicated /login page. On desktop place a beautiful close-up of timber joinery on the left and a clean white sign-in panel on the right. On mobile stack the content. Show the Welland mark, “Welcome to Welland”, a short explanation of saved furniture and orders, an official Google-branded “Continue with Google” button and “Continue shopping as guest”.
+
+Use Firebase Auth GoogleAuthProvider, onAuthStateChanged and persistent sessions. Use a supported popup flow initiated by the click. Offer a correctly configured redirect or top-level sign-in route when the preview blocks popups. Handle sign-in cancellation, unauthorized domains, offline state, retries and sign-out. Never create a pretend session. Safely restore an internal return path after login, including selected variants and checkout state.
+
+Guests can browse, compare, configure and save a local cart and wishlist. Require Google sign-in for submitting orders and private requests. On login, merge guest data into the user's Firestore records exactly once using stable variant/configuration keys. Recheck availability and quantities. Clear guest records only after successful writes. On logout clear private UI state and detach listeners. Account sections include profile, saved addresses, wishlist, orders, quotes, measurement appointments and sign out.
+
+06  •  CART, DELIVERY AND ORDER MANAGEMENT
+
+Build a cart drawer and full cart page. Show thumbnail, exact configuration, editable quantity, remove, save for later, item subtotal and summary. Revalidate stale selections and explain price changes before checkout. Buy now must preserve the existing cart.
+
+Use a short checkout flow with address, delivery and installation, order review, payment choice and confirmation. Validate a six-digit Indian PIN code against configured service areas. Show delivery fees, assembly fees, applicable taxes and discount amounts separately without double-counting included tax. Make unsupported areas eligible for a delivery enquiry. Never show fabricated shipping dates.
+
+Support these two operational modes with the correct wording.
+- Starter Tier • Implement a real Firestore order request with payment on delivery subject to store acceptance. Save the authenticated customer's requested SKU IDs, quantities, address snapshot, selected services, created time and a stable request ID. Treat all customer-entered data as untrusted. Status starts at “Pending store review”. Do not accept a client-supplied authoritative total, payment flag, discount, role or stock change. Show “Request received” only after Firestore acknowledges the write. Staff must reprice from current catalogue records, check serviceability and stock, and explicitly confirm the order in a protected transaction. Any changed amount needs customer acceptance before fulfillment. Never claim a reservation on submission.
+- Trusted server available • Implement server-validated cash-on-delivery checkout with idempotency, authenticated requests, authoritative prices, coupon limits and a Firestore transaction for inventory and order creation. Keep online payment optional and off by default. If Razorpay is configured, use test mode first, create payment orders server-side, verify payment signatures and authenticated webhook events server-side, reconcile amounts and currency, handle retries and release expired reservations. Never set Paid from a browser callback. Hide online payment when unavailable. No real credentials in source or chat.
+
+Record an immutable snapshot of accepted line items, variants, prices and address so later edits do not rewrite history. Show an order timeline for Pending review, Confirmed, In production where applicable, Ready, Dispatched, Delivered, Installed where applicable, and Cancelled. Track payment independently. Add cancellation requests, eligible return requests and a printable order summary. Make duplicate clicks and retries safe. Restore reserved stock once on cancellation. Show an actionable error and preserve the cart if a write fails.
+
+07  •  FIREBASE CONNECTION AND DATA
+
+Invoke AI Studio's native Firebase Firestore & Auth setup. Generate and use its actual client configuration, including the assigned Firestore database ID, which may differ from (default). Initialize Firebase once. Ensure all queries, rules, indexes, seed tools and any authorized server code point to the same app database. Never reuse another shop's Firebase configuration. Do not ask me to paste service account JSON. Never embed private keys in the frontend.
+
+Use a typed data layer with schema validation. Include firestore.rules, required composite indexes, Firebase configuration, optional storage.rules, emulator tests and a concise README. Apply the app's Firestore rules through the supported integration where possible. Report any unapplied configuration clearly. Provide these collections or equivalent typed paths.
+
+- categories, rooms, slides, products and variants for public catalogue data. Use stable productId and skuId references. Keep unpublished documents and private supplier/cost fields out of public queries and readable documents.
+- users/{uid} with addresses, cart, wishlist and recentlyViewed subcollections. Use owner-only access. Keep privileges out of editable customer profiles.
+- orderRequests, orders, orderEvents, quotes, measurementRequests, returnRequests and restockRequests with ownerUid and timestamps. Separate staff notes from customer-visible fields.
+- inventory, promotions, serviceAreas, storeSettings, staff and auditEvents with appropriately restricted access. Separate public settings from private operational settings.
+- reviews with a controlled publish flow. Use server timestamps and integer money fields. Avoid unbounded arrays. Enforce unique SKUs and preserve referenced products by archiving.
+
+Default-deny Firestore rules. Allow public reads only for published catalogue content and public settings. Scope queries to match rules. Restrict private records to the owner and explicitly authorized staff. Validate data types, allowed keys, lengths, bounds, immutable ownership and permitted state changes. A customer cannot change stock, published prices, staff roles, approved totals, order status or payment state. Use protected staff permissions for those operations. For Starter Tier use the Firebase Web SDK with tested Security Rules. Bootstrap the initial owner only from an explicitly supplied, verified Firebase Auth UID in protected rules or trusted setup. If unknown, keep admin locked and document the one-time UID setup. Never grant admin to the first visitor, a hardcoded password, a local flag or an editable profile field.
+
+On an owner-controlled project with suitable IAM, use the Admin SDK only on the trusted server with managed credentials. Verify Firebase ID tokens and enforce ownership, authorization and validation on each privileged endpoint. Guard against duplicate submissions and excessive requests. Never weaken rules after a permission error. Provide useful diagnostics for sign-in, wrong database, missing index, quota, denied writes and unavailable storage. Never report a successful connection based only on Firebase initialization.
+
+Use Cloud Storage for Firebase when enabled for uploads. Store files in Storage and keep paths and metadata in Firestore. Validate file type and size, provide previews, progress, reorder, replace and retry. Separate public product media from private customer references with owner/staff-only rules. If Storage is unavailable on Starter Tier, support bundled assets and trusted HTTPS product image URLs. Omit private uploads until secure storage exists. Never put base64 images or GLBs into Firestore.
+
+Use bounded live listeners for the active cart, selected product, relevant order and visible merchandising data. Unsubscribe on navigation. Paginate large reads. For a small seed catalogue, use a compact search index and local filtering. Show skeletons, retry controls and helpful empty states. Do not hide Firebase errors behind an endless spinner or silently switch real orders to local storage.
+
+08  •  SAMPLE MERCHANDISE AND ADMIN
+
+Create at least 60 distinct sample products across the first 17 categories, with at least two per category and extra depth for doors, beds and cupboards. Add three custom project examples. Include realistic illustrative INR prices, useful dimensions, materials, image references, variants, stock, lead times, published flags, room tags and stable IDs. Use consistent image-to-product matching and original product names. Give the five hero products especially detailed galleries and working 3D views.
+
+Use these as the initial hero products with illustrative starting prices.
+- Aranya fluted teak entrance door — ₹28,900
+- Cove three-seat linen sofa — ₹42,500
+- Nila queen hydraulic bed — ₹36,900
+- Mira sliding wardrobe — ₹48,900
+- Gather six-seat dining set — ₹54,900
+
+Provide a versioned, idempotent seed process. Automatically seed only an empty development catalogue when authorized. Otherwise provide an owner-only “Import sample catalogue” action with preview and counts. Never seed via public writes, overwrite shop edits or repopulate deleted entries on every visit. Until imported, provide a clearly labelled bundled sample preview so the homepage is populated. Keep demo requests separate from production orders. Prevent sample products from taking real payments. Provide an explicit way to retire sample data.
+
+Build a protected /admin with a responsive sidebar and working management pages for the following tasks.
+- Overview • Date filters, order counts, collected revenue, pending payments, average order value, low stock, bestselling items and open enquiries. Use stored data. Keep demo data separate.
+- Products • Create, edit, duplicate as draft, preview, publish, archive, bulk import/export, manage SKUs, prices, dimensions, swatches, 3D media and at least six images per product. Support device uploads when Storage is enabled. Validate imports and report row errors.
+- Merchandising • Edit categories, subcategories, homepage slide order, images, headlines, CTA destinations, featured products, room hotspots, collections and promotions. Reordering must persist and update the storefront.
+- Inventory and fulfillment • Track stock by variant, alert thresholds, requests, accepted orders, payment state, delivery, installation, cancellations and returns. Log who changed what and when. Prevent invalid status transitions and negative stock.
+- Customers and custom work • Search customers, manage measurements, respond to quotes, moderate verified reviews and follow up on restock requests. Limit access to necessary personal data.
+- Settings • Edit store details, serviceable PIN codes, fees, policies and staff permissions. Use least privilege for owner, catalogue editor and fulfillment staff. Only the owner manages staff. Hide actions the role cannot perform and enforce the same restrictions in rules or on the server.
+
+09  •  FINISH AND VERIFY
+
+Implement in working increments. First connect Firebase and complete one vertical journey from a door slide to the product, variant selection, Google login, saved cart, submitted request and protected staff review. Then complete the remaining catalogue, slides, tour, configurators and admin pages. Keep all visible controls functional. Do not stop after a plan or a static mockup.
+
+Run the production build, type checks and available automated tests. Inspect 1440×900, 768×1024, 390×844 and 360×800. Check touch gestures, readable text, visible focus, 44px tap targets, safe-area insets, image loading, reduced motion, error states and clipped overlays. Verify keyboard-only navigation. Add product-specific metadata, meaningful image alt text and structured product data only for actual published inventory.
+
+Test the following journeys and repair failures.
+1. Every hero CTA opens the correct category or room. The 3D tour reverses cleanly and exits without trapping page scroll. With WebGL disabled a shopper can still browse and buy.
+2. Search “almirah”, filter by width, compare two wardrobes, open a panel in 3D, select a finish and add the correct SKU. A refresh retains the selection.
+3. Sign in with Google after building a guest cart. The merged cart survives refresh, repeated login does not duplicate it and sign-out removes private data from the browser UI.
+4. Submit a delivery request twice during a retry and verify only one stored request. Confirm it as authorized staff, verify stock changes once and verify the customer sees the update.
+5. Submit a custom door quotation with dimensions and hinge side, then view the staff response in the customer account.
+6. Verify an unauthenticated user cannot write products, a customer cannot read another customer's order or grant themselves admin, and a forged price or payment flag is rejected. Run security rule tests against the emulator where available.
+7. Change a published product and slide from admin. Verify the storefront updates. Re-run the sample importer and confirm it preserves edits.
+8. Simulate unavailable Storage, denied Firestore access, an unavailable SKU and a failed order write. Verify clear recovery without lost carts, leaked data or fake confirmations.
+
+Finish with a running preview, complete editable source, setup and test instructions, and a short status report. Distinguish implemented features, tests actually passed, Firebase operations actually verified and anything awaiting owner action. Include the exact next step for any outstanding Firebase approval, owner UID, upload storage or payment setup. Never claim a live integration or successful test that you could not verify.
